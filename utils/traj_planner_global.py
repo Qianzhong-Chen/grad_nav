@@ -11,6 +11,8 @@ class TrajectoryPlanner:
         self.ply_file = ply_file
         self.voxel_size = voxel_size
         self.safety_distance = safety_distance
+        # nav_margin: inflation margin (m) around the start/dest/waypoints bounding box when cropping occupancy grid
+        # Larger values avoid cutting off valid detours at the cost of more memory
         self.nav_margin = nav_margin
         self.batch_size = batch_size
         self.points = self.load_point_cloud()
